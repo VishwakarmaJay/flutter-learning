@@ -37,7 +37,7 @@ Never tick all five automatically. A topic reaches `DONE` at **Explain + Impleme
 # Current Position
 
 **Track:** 1 — Dart Foundations
-**Topic:** ✅ D0–D6 DONE · 🔄 **D7 — classes and objects**: remediation A ✓ (Views 3), C partial, D ✓ (local copy, no `?? 0`) — **only B left**: `fromJson` still reads TMDB keys (`release_date`, `poster_path`) with `dynamic`
+**Topic:** ✅ D0–D6 · ✅ **D7 DONE** (2026-12-01) · next: **D8 — inheritance, interfaces, mixins, composition**. Uncommitted: the final `fromJson` fix
 **Notes:** per-unit study notes live in `notes/`. D0 → [`notes/D0-toolchain-and-first-run.md`](notes/D0-toolchain-and-first-run.md) (created on request 2026-10-25)
 **Clean slate:** quiz history cleared and all mastery reset on 2026-10-25 at my request. Nothing is assumed learned.
 **Revise (spaced):** expected values — ✅ **retired 2026-10-29** (own list, own test, expected written first) · AOT = compiled *before* running — corrected 2026-10-26; recheck about 3 sessions later · compiler vs runtime — defined 2026-10-26, recheck about 3 sessions later · hot reload vs hot restart — ✅ passed its recheck (D2 close-out Q4); retire after one more · per-platform embedder — **corrected** in close-out Q1 (4/5); recheck about 1 week later · why an error is runtime, by mechanism rather than label
@@ -445,7 +445,17 @@ Checklist ticked 2026-11-18 from the evidence already recorded in this unit's qu
 ---
 
 ## D7. Classes and objects
-**Status:** `IN PROGRESS` — one-go lesson issued 2026-11-18 (format: one-go lesson, step answers). Exercise builds a `Movie` class matching the backend's `src/models/movie.ts` fields (`id`, `title`, `overview?`, `releaseYear` as a String, `runtime?`, `posterUrl?`)
+**Status:** `DONE` (2026-12-01). Final step: I switched `fromJson`'s keys to the backend's (`releaseYear`, `posterUrl`) myself; then, **on my explicit request ("fix")**, Claude changed only the parameter type `Map<String, dynamic>` → `Map<String, Object?>` and replaced the redundant `posterUrl` ternary with `json['posterUrl'] as String?`. Verified: `fromJson(backend map).label` → `Dune (2021)`, analyze clean. One-go lesson issued 2026-11-18 (format: one-go lesson, step answers).
+
+Mastery:
+
+```text
+[x] Explain    4/5 — class vs object; identity == by default; factory runs logic first; why fields don't promote; missing map key = runtime, missing named arg = compile
+[x] Implement  3/5 — Movie matching the backend model, label / formattedRuntime getters, private _view + watch(), fromJson keys corrected (type tidy-up by Claude on request)
+[x] Debug      3/5 — Views: 0 (method referenced, not called — D4 applied); read the fromJson stack trace to the release_date line
+[ ] Apply
+[ ] Defend
+``` Exercise builds a `Movie` class matching the backend's `src/models/movie.ts` fields (`id`, `title`, `overview?`, `releaseYear` as a String, `runtime?`, `posterUrl?`)
 
 - [ ] Class vs object vs instance
 - [ ] Fields, methods, constructors
@@ -938,6 +948,7 @@ Promote the movie/watchlist client to production quality: auth with expiry handl
 | Date | Track | Topic | Score | Weak Areas | Action |
 |---|---|---|---:|---|---|
 | 2026-10-27 | 1 | **D2 close-out** | 14/20 (70%) — not passed | Q1 1/5: described an index error, but there's no index — line X (`add`) works, line Y (reassign a `final`) is a compile error; which line wasn't named. Not run, though the question said to run if unsure. Q2 5/5. Q3 4/5: compile/type error and fix ✓, **the value of 7 / 2 (3.5) skipped** — the expected-value check. Q4 4/5: `R` ✓, but explained via `main()` rather than "globals are set once and hot reload doesn't reset them"; "hot refresh" again | Run Q1, give 3.5, then re-grade | ⚠️ *Not written in this Claude session — arrived via my commit `92bd611`. The D2 close-out graded here scored 17/20 (next row), and D2's `DONE` is based on that attempt. Both rows kept until I say which stands.* |
+| 2026-12-01 | 1 | D7 B, final | done (part by Claude on request) | Keys changed to `releaseYear` / `posterUrl` by me ✓; asked Claude to "fix" the rest — type → `Map<String, Object?>`, ternary → one cast. `Dune (2021)` from the backend map ✓ | D7 DONE |
 | 2026-12-01 | 1 | D7 B, third attempt | in progress | Now calls `fromJson` from `bin/` with the backend map ✓ and simplified `releaseYear` to one cast ✓ — so the wrong key now fails **loudly**: `type 'Null' is not a subtype of type 'String' in type cast` at `movie.dart:45:41` (the `json['release_date'] as String` line). "Now I get it". Keys and `dynamic` still to change | Finish the key fix |
 | 2026-12-01 | 1 | D7 B, second attempt | not done | `1d3feee` "Fix Movie.fromJson: ensure posterUrl is null when poster_path is not provided" — rewrote `posterUrl` as `json['poster_path'] != null ? json['poster_path'] as String? : null` (same result as before). Still `Map<String, dynamic>`, still `release_date` / `poster_path`, and `bin/` never calls `fromJson` with the backend-shaped map, so the `Dune (Unknown)` result is never seen. Hint escalated to level 3 (exact lines named) | — |
 | 2026-12-01 | 1 | D7 remediation | 3 of 4 | **A ✓** "without `()` we refer to the method, not call it" — the D4 idea applied to a real bug; `Views: 3` now. **D ✓** `final r = runtime; if (r == null) …; r ~/ 60` — "we can't promote the field, so I store it in a variable". **C 3/5**: "if it comes from the API it's a runtime error" ✓, but the quoted error `Expected an identifier` is a syntax error from a different edit; a missing `title:` in a constructor call would be `missing_required_argument`. **B ✗ not answered** — `fromJson` unchanged apart from dropping the TMDB URL prefix (a behaviour change inside a commit titled "Refactor"). Commit `67cdcd4` | B only |
@@ -1440,6 +1451,24 @@ Explain 4/5 · Implement 2/5 · Debug 3/5 — all three evidenced, so D0 → `DO
 
 ### Next
 - D3 — control flow.
+
+## 2026-11-18 → 2026-12-01 — D6 null safety + D7 classes → **D6, D7 DONE**
+
+### Learned
+- D6: `T` vs `T?`, `?.` / `??` / `??=`, promotion of locals, `Object?`; `!`, `late`, `dynamic` as unchecked promises. D7: classes, fields, constructors (named params, named/redirecting, factory, initializer list), getters/setters, library privacy (`_`), `static`; `==` is identity by default; public fields don't promote; `assert` only runs with `--enable-asserts`.
+
+### Implemented
+- `averageRatingOrNull` (`double?` = no reviews), `ratingLabelFor` reusing `ratingLabel`, `ratingCount` via `?.`/`??`; `lib/movie.dart` `Movie` matching the backend model.
+
+### Debugged
+- Pub cache rebuilt 2026-11-16 → `dart run` broken → `dart pub get` inside `dart_basics/`. `dune.watch;` without `()` → Views 0. `fromJson` reading TMDB keys → `Dune (Unknown)` → loud cast failure → backend keys.
+
+### Notes
+- `fromJson` first arrived written for the TMDB API (keys, image URL) rather than our backend — took three rounds to switch. Claude edited code on explicit request once (`fromJson` type tidy-up).
+- Part 4 of D6 was pasted from the lesson rather than in my own words — recheck later.
+
+### Next
+- D8. Commit the `fromJson` fix.
 
 ## 2026-10-30 → 2026-11-03 — D5 collections → **D5 DONE**
 

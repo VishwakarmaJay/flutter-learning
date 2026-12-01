@@ -37,16 +37,14 @@ class Movie {
     return '${hours}h ${minutes}m';
   }
 
-  factory Movie.fromJson(Map<String, dynamic> json) {
+  factory Movie.fromJson(Map<String, Object?> json) {
     return Movie(
       id: json['id'] as int,
       title: json['title'] as String,
       overview: json['overview'] as String?,
       releaseYear: json['releaseYear'] as String,
       runtime: json['runtime'] as int?,
-      posterUrl: json['posterUrl'] != null
-          ? json['posterUrl'] as String?
-          : null,
+      posterUrl: json['posterUrl'] as String?,
     );
   }
 }
