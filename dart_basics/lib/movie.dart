@@ -42,11 +42,10 @@ class Movie {
       id: json['id'] as int,
       title: json['title'] as String,
       overview: json['overview'] as String?,
-      releaseYear:
-          json['release_date']?.split('-')?.first ?? 'Unknown' as String?,
+      releaseYear: json['releaseYear'] as String,
       runtime: json['runtime'] as int?,
-      posterUrl: json['poster_path'] != null
-          ? json['poster_path'] as String?
+      posterUrl: json['posterUrl'] != null
+          ? json['posterUrl'] as String?
           : null,
     );
   }

@@ -131,4 +131,14 @@ void main(List<String> arguments) {
   dune.watch();
   print('Views: ${dune.view}');
   // print('Views: ${dune._view}');
+
+  final fromApi = Movie.fromJson({
+    'id': 1,
+    'title': 'Dune',
+    'overview': null,
+    'releaseYear': '2021',
+    'runtime': 155,
+    'posterUrl': null,
+  });
+  print(fromApi.label);
 }
