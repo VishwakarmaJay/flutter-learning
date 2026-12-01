@@ -126,9 +126,9 @@ void main(List<String> arguments) {
 
   print('Movie: ${dune.label}');
   print('Runtime: ${dune.formattedRuntime}');
-  dune.watch;
-  dune.watch;
-  dune.watch;
+  dune.watch();
+  dune.watch();
+  dune.watch();
   print('Views: ${dune.view}');
   // print('Views: ${dune._view}');
 }

@@ -26,12 +26,13 @@ class Movie {
   int get view => _view;
 
   String get formattedRuntime {
-    if (runtime == null) {
+    final r = runtime;
+    if (r == null) {
       return 'Unknown runtime';
     }
 
-    final hours = (runtime ?? 0) ~/ 60;
-    final minutes = (runtime ?? 0) % 60;
+    final hours = r ~/ 60;
+    final minutes = r % 60;
 
     return '${hours}h ${minutes}m';
   }
@@ -44,9 +45,7 @@ class Movie {
       releaseYear:
           json['release_date']?.split('-')?.first ?? 'Unknown' as String?,
       runtime: json['runtime'] as int?,
-      posterUrl: json['poster_path'] != null
-          ? 'https://image.tmdb.org/t/p/w500${json['poster_path']}' as String?
-          : null,
+      posterUrl: json['poster_path'] as String?,
     );
   }
 }
