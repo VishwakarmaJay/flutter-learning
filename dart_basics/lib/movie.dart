@@ -45,7 +45,9 @@ class Movie {
       releaseYear:
           json['release_date']?.split('-')?.first ?? 'Unknown' as String?,
       runtime: json['runtime'] as int?,
-      posterUrl: json['poster_path'] as String?,
+      posterUrl: json['poster_path'] != null
+          ? json['poster_path'] as String?
+          : null,
     );
   }
 }
