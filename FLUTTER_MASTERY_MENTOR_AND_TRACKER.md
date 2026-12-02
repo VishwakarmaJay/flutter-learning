@@ -37,7 +37,7 @@ Never tick all five automatically. A topic reaches `DONE` at **Explain + Impleme
 # Current Position
 
 **Track:** 1 — Dart Foundations
-**Topic:** ✅ D0–D7 DONE · 🔄 **D8**: Q3 ✓; JSON fix **solution given on request** (not edited into my code) — I type it in, run the round trip, commit → then D8 DONE
+**Topic:** ✅ D0–D7 · ✅ **D8 DONE** (2026-12-02, `1dc6818`) · next: **D9 — generics**
 **Notes:** per-unit study notes live in `notes/`. D0 → [`notes/D0-toolchain-and-first-run.md`](notes/D0-toolchain-and-first-run.md) (created on request 2026-10-25)
 **Clean slate:** quiz history cleared and all mastery reset on 2026-10-25 at my request. Nothing is assumed learned.
 **Revise (spaced):** expected values — ✅ **retired 2026-10-29** (own list, own test, expected written first) · AOT = compiled *before* running — corrected 2026-10-26; recheck about 3 sessions later · compiler vs runtime — defined 2026-10-26, recheck about 3 sessions later · hot reload vs hot restart — ✅ passed its recheck (D2 close-out Q4); retire after one more · per-platform embedder — **corrected** in close-out Q1 (4/5); recheck about 1 week later · why an error is runtime, by mechanism rather than label
@@ -469,7 +469,17 @@ Mastery:
 ---
 
 ## D8. Inheritance, interfaces, mixins, composition
-**Status:** `IN PROGRESS` — one-go lesson issued 2026-12-02. Exercise: abstract `MediaItem` base, `Series` alongside `Movie`, a `Watchable` mixin replacing `Movie`'s own `_view`, a `JsonEncodable` interface, and `RatingStats` held by composition (reusing `averageRatingOrNull`)
+**Status:** `DONE` (2026-12-02, `1dc6818`). JSON round trip verified: `"ratings":[5,4,5]` → `Avatar (2009) 4.666666666666667`, analyze clean. The `fromJson`/`toJson` ratings code was shown by Claude on request and typed in by me; the missing `toJson` line was found from the output. One-go lesson issued 2026-12-02.
+
+Mastery:
+
+```text
+[x] Explain    4/5 — extends gives code, implements is only a promise (Q3 after a retry); one parent only → mixin; documentary as extends, defended
+[x] Implement  3/5 — MediaItem base, Series, Watchable mixin (moved out of Movie), JsonEncodable, RatingStats by composition reusing averageRatingOrNull
+[~] Debug      2/5 — JSON round trip only worked in memory (bug found by Claude); later traced the null average to the missing toJson key from the printed JSON
+[ ] Apply
+[ ] Defend
+``` Exercise: abstract `MediaItem` base, `Series` alongside `Movie`, a `Watchable` mixin replacing `Movie`'s own `_view`, a `JsonEncodable` interface, and `RatingStats` held by composition (reusing `averageRatingOrNull`)
 
 - [ ] `extends` and method overriding; `super`
 - [ ] Abstract classes
@@ -948,6 +958,7 @@ Promote the movie/watchlist client to production quality: auth with expiry handl
 | Date | Track | Topic | Score | Weak Areas | Action |
 |---|---|---|---:|---|---|
 | 2026-10-27 | 1 | **D2 close-out** | 14/20 (70%) — not passed | Q1 1/5: described an index error, but there's no index — line X (`add`) works, line Y (reassign a `final`) is a compile error; which line wasn't named. Not run, though the question said to run if unsure. Q2 5/5. Q3 4/5: compile/type error and fix ✓, **the value of 7 / 2 (3.5) skipped** — the expected-value check. Q4 4/5: `R` ✓, but explained via `main()` rather than "globals are set once and hot reload doesn't reset them"; "hot refresh" again | Run Q1, give 3.5, then re-grade | ⚠️ *Not written in this Claude session — arrived via my commit `92bd611`. The D2 close-out graded here scored 17/20 (next row), and D2's `DONE` is based on that attempt. Both rows kept until I say which stands.* |
+| 2026-12-02 | 1 | D8 close | done | `toJson` line added; `jsonEncode` → `"ratings":[5,4,5]`; round trip → `Avatar (2009) 4.666666666666667` ✓. Commit `1dc6818` (titled "Refactor" — a behaviour fix) | D8 DONE |
 | 2026-12-02 | 1 | D8 JSON fix, typed in | half | `fromJson` change typed in correctly ✓. `toJson`: the old `'rating'` line removed but the new `'ratings': ratingStats?.ratings` line **not added** → the encoded JSON has no ratings, round trip prints `Avatar (2009) null` instead of 4.67 — pasted without noting the mismatch | Add the toJson line |
 | 2026-12-02 | 1 | D8 remediation | Q3 ✓ / fix shown | **Q3 4/5**: "extends gives methods, fields and everything; implements is only a promise — the class writes the logic itself" ✓. JSON fix: asked "give answer" → Claude showed the code (tested in a scratch copy: `jsonEncode` → `"ratings":[5,4,5]`; round trip → `Dune (2021) 4.67`; no ratings → `Arrival (2016) null`), **not edited into my project**; Implement credit waits until I type it in and run it | — |
 | 2026-12-02 | 1 | D8 — inheritance/interfaces/mixins/composition | ~3.8/5 avg | P1 ✓ `MediaItem` + `Movie` + `Series` in a `List<MediaItem>` (made `describe` abstract too, so the base shares no code). P2 ✓ `mixin Watchable` moved out of `Movie`, Dune 2 / Breaking Bad 1. P3: round trip `Dune (2021)` ✓ **in memory only** — `toJson` stores `'rating': ratingStats` (a Dart object): `jsonEncode` → `Converting object to an encodable object failed: Instance of 'RatingStats'`; real JSON `"rating":[5,4,5]` → `fromJson` crashes `type 'List<dynamic>' is not a subtype of type 'RatingStats?'`. P4 ✓ `RatingStats.average` reuses `averageRatingOrNull` (4.67 / null). Q1 4/5 `extends Movie` for Documentary, defended (is-a + reuse). Q2 4/5. **Q3 2/5**: "implements is for interfaces that are fully abstract" — any class can be implemented; the difference is extends inherits code, implements inherits none. No expected values written | Fix JSON + re-answer Q3 |
