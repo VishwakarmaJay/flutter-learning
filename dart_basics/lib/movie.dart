@@ -1,41 +1,56 @@
-class Movie {
+import 'package:dart_basics/dart_basics.dart';
+
+mixin Watchable {
+  int _viewCount = 0;
+  int get viewCount => _viewCount;
+  void watch() {
+    _viewCount++;
+  }
+}
+
+class RatingStats {
+  final List<int> ratings;
+  RatingStats(this.ratings);
+  double? get average => averageRatingOrNull(ratings);
+}
+
+abstract interface class JsonEncodable {
+  Map<String, Object?> toJson();
+}
+
+abstract class MediaItem {
   final int id;
   final String title;
+
+  MediaItem({required this.id, required this.title});
+
+  String get label;
+
+  String get describe;
+}
+
+class Movie extends MediaItem with Watchable implements JsonEncodable {
   final String? overview;
   final String releaseYear;
   final int? runtime;
   final String? posterUrl;
+  final RatingStats? ratingStats;
 
   Movie({
-    required this.id,
-    required this.title,
+    required super.id,
+    required super.title,
     required this.releaseYear,
+    this.ratingStats,
     this.overview,
     this.runtime,
     this.posterUrl,
   });
 
-  int _view = 0;
-
-  void watch() {
-    _view++;
-  }
-
+  @override
   String get label => '$title ($releaseYear)';
 
-  int get view => _view;
-
-  String get formattedRuntime {
-    final r = runtime;
-    if (r == null) {
-      return 'Unknown runtime';
-    }
-
-    final hours = r ~/ 60;
-    final minutes = r % 60;
-
-    return '${hours}h ${minutes}m';
-  }
+  @override
+  String get describe => 'Movie: $title, released in $releaseYear';
 
   factory Movie.fromJson(Map<String, Object?> json) {
     return Movie(
@@ -45,6 +60,31 @@ class Movie {
       releaseYear: json['releaseYear'] as String,
       runtime: json['runtime'] as int?,
       posterUrl: json['posterUrl'] as String?,
+      ratingStats: json['rating'] as RatingStats?,
     );
   }
+
+  @override
+  Map<String, Object?> toJson() {
+    return {
+      'id': id,
+      'title': title,
+      'releaseYear': releaseYear,
+      'overview': overview,
+      'runtime': runtime,
+      'posterUrl': posterUrl,
+      'rating': ratingStats,
+    };
+  }
+}
+
+class Series extends MediaItem with Watchable {
+  final int season;
+  Series({required super.id, required super.title, required this.season});
+
+  @override
+  String get label => '$title - Season $season';
+
+  @override
+  String get describe => 'Season $season of $title';
 }

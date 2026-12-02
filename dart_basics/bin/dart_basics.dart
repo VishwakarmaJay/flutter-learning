@@ -115,7 +115,52 @@ void main(List<String> arguments) {
   //   "${dart_basics.ratingCount(movieRatings, 'Dune')} ${dart_basics.ratingCount(movieRatings, 'Unknown')}",
   // );
 
-  Movie dune = Movie(
+  //   Movie dune = Movie(
+  //     id: 1,
+  //     title: 'Dune',
+  //     releaseYear: '2021',
+  //     overview: 'A science fiction film.',
+  //     runtime: 155,
+  //     posterUrl: 'https://image.tmdb.org/t/p/w500/dune_poster.jpg',
+  //   );
+
+  //   print('Movie: ${dune.label}');
+  //   print('Runtime: ${dune.formattedRuntime}');
+  //   dune.watch();
+  //   dune.watch();
+  //   dune.watch();
+  //   print('Views: ${dune.view}');
+  //   // print('Views: ${dune._view}');
+
+  //   final fromApi = Movie.fromJson({
+  //     'id': 1,
+  //     'title': 'Dune',
+  //     'overview': null,
+  //     'releaseYear': '2021',
+  //     'runtime': 155,
+  //     'posterUrl': null,
+  //   });
+  //   print(fromApi.label);
+  // }
+
+  List<MediaItem> mediaItems = [
+    Movie(
+      id: 1,
+      title: 'Dune',
+      releaseYear: '2021',
+      overview: 'A science fiction film.',
+      runtime: 155,
+      posterUrl: 'https://image.tmdb.org/t/p/w500/dune_poster.jpg',
+    ),
+    Series(id: 2, title: 'Breaking Bad', season: 1),
+  ];
+
+  print('Media Items:');
+  for (var item in mediaItems) {
+    print('${item.label} - ${item.describe}');
+  }
+
+  final dune = Movie(
     id: 1,
     title: 'Dune',
     releaseYear: '2021',
@@ -124,21 +169,27 @@ void main(List<String> arguments) {
     posterUrl: 'https://image.tmdb.org/t/p/w500/dune_poster.jpg',
   );
 
-  print('Movie: ${dune.label}');
-  print('Runtime: ${dune.formattedRuntime}');
   dune.watch();
   dune.watch();
-  dune.watch();
-  print('Views: ${dune.view}');
-  // print('Views: ${dune._view}');
 
-  final fromApi = Movie.fromJson({
-    'id': 1,
-    'title': 'Dune',
-    'overview': null,
-    'releaseYear': '2021',
-    'runtime': 155,
-    'posterUrl': null,
-  });
-  print(fromApi.label);
+  print('Dune view count: ${dune.viewCount}');
+
+  final bad = Series(id: 2, title: 'Breaking Bad', season: 1);
+  bad.watch();
+  print('Breaking Bad view count: ${bad.viewCount}');
+
+  print(Movie.fromJson(dune.toJson()).label);
+
+  final avatar = Movie(
+    id: 3,
+    title: 'Avatar',
+    releaseYear: '2009',
+    overview: 'A science fiction film.',
+    runtime: 162,
+    posterUrl: 'https://image.tmdb.org/t/p/w500/avatar_poster.jpg',
+    ratingStats: RatingStats([5, 4, 5]),
+  );
+
+  print('Avatar average rating: ${avatar.ratingStats?.average}');
+  print('Dune average rating: ${dune.ratingStats?.average}');
 }
