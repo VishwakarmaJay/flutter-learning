@@ -1,4 +1,6 @@
 // import 'package:dart_basics/dart_basics.dart' as dart_basics;
+import 'dart:convert';
+
 import 'package:dart_basics/movie.dart';
 
 void main(List<String> arguments) {
@@ -177,8 +179,6 @@ void main(List<String> arguments) {
   final bad = Series(id: 2, title: 'Breaking Bad', season: 1);
   bad.watch();
   print('Breaking Bad view count: ${bad.viewCount}');
-
-  print(Movie.fromJson(dune.toJson()).label);
 
   final avatar = Movie(
     id: 3,
