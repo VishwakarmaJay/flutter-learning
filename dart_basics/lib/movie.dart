@@ -53,6 +53,7 @@ class Movie extends MediaItem with Watchable implements JsonEncodable {
   String get describe => 'Movie: $title, released in $releaseYear';
 
   factory Movie.fromJson(Map<String, Object?> json) {
+    final ratingsJson = json['ratings'] as List<Object?>?;
     return Movie(
       id: json['id'] as int,
       title: json['title'] as String,
@@ -60,7 +61,9 @@ class Movie extends MediaItem with Watchable implements JsonEncodable {
       releaseYear: json['releaseYear'] as String,
       runtime: json['runtime'] as int?,
       posterUrl: json['posterUrl'] as String?,
-      ratingStats: json['rating'] as RatingStats?,
+      ratingStats: ratingsJson == null
+          ? null
+          : RatingStats([for (final r in ratingsJson) r as int]),
     );
   }
 
@@ -73,7 +76,7 @@ class Movie extends MediaItem with Watchable implements JsonEncodable {
       'overview': overview,
       'runtime': runtime,
       'posterUrl': posterUrl,
-      'rating': ratingStats,
+      'ratings': ratingStats?.ratings,
     };
   }
 }

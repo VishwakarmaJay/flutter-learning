@@ -192,4 +192,9 @@ void main(List<String> arguments) {
 
   print('Avatar average rating: ${avatar.ratingStats?.average}');
   print('Dune average rating: ${dune.ratingStats?.average}');
+
+  final text = jsonEncode(avatar.toJson());
+  print(text);
+  final back = Movie.fromJson(jsonDecode(text) as Map<String, Object?>);
+  print('${back.label} ${back.ratingStats?.average}');
 }
