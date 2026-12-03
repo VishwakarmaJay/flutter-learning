@@ -1,5 +1,4 @@
 // import 'package:dart_basics/dart_basics.dart' as dart_basics;
-import 'dart:convert';
 
 import 'package:dart_basics/movie.dart';
 
@@ -145,24 +144,60 @@ void main(List<String> arguments) {
   //   print(fromApi.label);
   // }
 
-  List<MediaItem> mediaItems = [
-    Movie(
-      id: 1,
-      title: 'Dune',
-      releaseYear: '2021',
-      overview: 'A science fiction film.',
-      runtime: 155,
-      posterUrl: 'https://image.tmdb.org/t/p/w500/dune_poster.jpg',
-    ),
-    Series(id: 2, title: 'Breaking Bad', season: 1),
-  ];
+  // List<MediaItem> mediaItems = [
+  //   Movie(
+  //     id: 1,
+  //     title: 'Dune',
+  //     releaseYear: '2021',
+  //     overview: 'A science fiction film.',
+  //     runtime: 155,
+  //     posterUrl: 'https://image.tmdb.org/t/p/w500/dune_poster.jpg',
+  //   ),
+  //   Series(id: 2, title: 'Breaking Bad', season: 1),
+  // ];
 
-  print('Media Items:');
-  for (var item in mediaItems) {
-    print('${item.label} - ${item.describe}');
-  }
+  // print('Media Items:');
+  // for (var item in mediaItems) {
+  //   print('${item.label} - ${item.describe}');
+  // }
 
-  final dune = Movie(
+  // final dune = Movie(
+  //   id: 1,
+  //   title: 'Dune',
+  //   releaseYear: '2021',
+  //   overview: 'A science fiction film.',
+  //   runtime: 155,
+  //   posterUrl: 'https://image.tmdb.org/t/p/w500/dune_poster.jpg',
+  // );
+
+  // dune.watch();
+  // dune.watch();
+
+  // print('Dune view count: ${dune.viewCount}');
+
+  // final bad = Series(id: 2, title: 'Breaking Bad', season: 1);
+  // bad.watch();
+  // print('Breaking Bad view count: ${bad.viewCount}');
+
+  // final avatar = Movie(
+  //   id: 3,
+  //   title: 'Avatar',
+  //   releaseYear: '2009',
+  //   overview: 'A science fiction film.',
+  //   runtime: 162,
+  //   posterUrl: 'https://image.tmdb.org/t/p/w500/avatar_poster.jpg',
+  //   ratingStats: RatingStats([5, 4, 5]),
+  // );
+
+  // print('Avatar average rating: ${avatar.ratingStats?.average}');
+  // print('Dune average rating: ${dune.ratingStats?.average}');
+
+  // final text = jsonEncode(avatar.toJson());
+  // print(text);
+  // final back = Movie.fromJson(jsonDecode(text) as Map<String, Object?>);
+  // print('${back.label} ${back.ratingStats?.average}');
+
+  Movie movie = Movie(
     id: 1,
     title: 'Dune',
     releaseYear: '2021',
@@ -171,30 +206,62 @@ void main(List<String> arguments) {
     posterUrl: 'https://image.tmdb.org/t/p/w500/dune_poster.jpg',
   );
 
-  dune.watch();
-  dune.watch();
+  // a
+  List<Movie> movies = [];
+  // movies.add('Dune');
+  // b
 
-  print('Dune view count: ${dune.viewCount}');
+  List<dynamic> anything = [movie];
+  // print(anything[0].titel);
+  // c
+  // T firstOr<T>(List<T> items, T fallback) =>
+  //     items.isEmpty ? fallback : items.first;
+  // firstOr<String>(['a'], 5);
 
-  final bad = Series(id: 2, title: 'Breaking Bad', season: 1);
-  bad.watch();
-  print('Breaking Bad view count: ${bad.viewCount}');
+  T? firstWhereOrNull<T>(List<T> items, bool Function(T) test) {
+    for (var item in items) {
+      if (test(item)) return item;
+    }
+    return null;
+  }
 
-  final avatar = Movie(
-    id: 3,
-    title: 'Avatar',
-    releaseYear: '2009',
-    overview: 'A science fiction film.',
-    runtime: 162,
-    posterUrl: 'https://image.tmdb.org/t/p/w500/avatar_poster.jpg',
-    ratingStats: RatingStats([5, 4, 5]),
-  );
+  final numbers = [3, 8, 1];
+  final greaterThan5 = firstWhereOrNull(numbers, (n) => n > 5);
+  final greaterThan10 = firstWhereOrNull(numbers, (n) => n > 10);
 
-  print('Avatar average rating: ${avatar.ratingStats?.average}');
-  print('Dune average rating: ${dune.ratingStats?.average}');
+  print('First number greater than 5: $greaterThan5'); // Output: 8
+  print('First number greater than 10: $greaterThan10'); // Output: null
 
-  final text = jsonEncode(avatar.toJson());
-  print(text);
-  final back = Movie.fromJson(jsonDecode(text) as Map<String, Object?>);
-  print('${back.label} ${back.ratingStats?.average}');
+  // a bounded generic. Write List<String> labelsOf<T extends MediaItem>(List<T> items). Call it with a List<Movie> and with a List<Series>. Then delete extends MediaItem and paste the exact error.
+  List<String> labelsOf<T extends MediaItem>(List<T> items) {
+    return items.map((item) => item.label).toList();
+  }
+
+  List<Movie> movieList = [
+    Movie(
+      id: 1,
+      title: 'Dune',
+      releaseYear: '2021',
+      overview: 'A science fiction film.',
+      runtime: 155,
+      posterUrl: 'https://image.tmdb.org/t/p/w500/dune_poster.jpg',
+    ),
+    Movie(
+      id: 2,
+      title: 'Avatar',
+      releaseYear: '2009',
+      overview: 'A science fiction film.',
+      runtime: 162,
+      posterUrl: 'https://image.tmdb.org/t/p/w500/avatar_poster.jpg',
+    ),
+  ];
+
+  print('Movie labels: ${labelsOf(movieList)}');
+
+  List<Series> seriesList = [
+    Series(id: 1, title: 'Breaking Bad', season: 1),
+    Series(id: 2, title: 'Game of Thrones', season: 1),
+  ];
+
+  print('Series labels: ${labelsOf(seriesList)}');
 }
