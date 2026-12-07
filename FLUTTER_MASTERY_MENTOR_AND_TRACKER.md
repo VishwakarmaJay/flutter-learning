@@ -37,7 +37,7 @@ Never tick all five automatically. A topic reaches `DONE` at **Explain + Impleme
 # Current Position
 
 **Track:** 1 — Dart Foundations
-**Topic:** ✅ D0–D8 DONE · 🔄 **D9 — generics**: Parts 1–2 ✓, Part 3 experiment done in the wrong place (removed `extends MediaItem` from `class Series` → **project no longer compiles**), Part 4 and Q3 not answered
+**Topic:** ✅ D0–D9 DONE · 🔄 **D10 — equality, immutability, value objects**: one-go lesson issued 2026-12-07. **Deferred at my request:** D9 Part 4 (`Result<Movie> parseMovie`) + Q3 → picked up in D11 (errors), where `try`/`catch` is taught properly
 **Notes:** per-unit study notes live in `notes/`. D0 → [`notes/D0-toolchain-and-first-run.md`](notes/D0-toolchain-and-first-run.md) (created on request 2026-10-25)
 **Clean slate:** quiz history cleared and all mastery reset on 2026-10-25 at my request. Nothing is assumed learned.
 **Revise (spaced):** expected values — ✅ **retired 2026-10-29** (own list, own test, expected written first) · AOT = compiled *before* running — corrected 2026-10-26; recheck about 3 sessions later · compiler vs runtime — defined 2026-10-26, recheck about 3 sessions later · hot reload vs hot restart — ✅ passed its recheck (D2 close-out Q4); retire after one more · per-platform embedder — **corrected** in close-out Q1 (4/5); recheck about 1 week later · why an error is runtime, by mechanism rather than label
@@ -491,7 +491,17 @@ Mastery:
 ---
 
 ## D9. Generics
-**Status:** `IN PROGRESS` — one-go lesson issued 2026-12-03. Exercise: `Result<T>` wrapping `Movie.fromJson` so a bad map becomes a failure instead of a crash; `firstWhereOrNull<T>`; bounded `labelsOf<T extends MediaItem>`
+**Status:** `DONE` (2026-12-07, `35e9aa2`) — Explain, Implement and Debug evidenced. **Part 4 (`Result<Movie>` via `try`/`catch`) and Q3 deferred at my request** ("let's do this question later") → carried into D11, where `try`/`catch` is taught; `Result<T>` itself was understood only as far as the re-teach. One-go lesson issued 2026-12-03.
+
+Mastery:
+
+```text
+[x] Explain    4/5 — Part 1 15/15 with mechanisms (List<Movie> vs List<dynamic>, T fixed once inferred); bounded generic unlocks the type's getters/methods
+[x] Implement  3/5 — firstWhereOrNull<T> (safe firstWhere), labelsOf<T extends MediaItem>
+[~] Debug      2/5 — broke the project by removing the class's extends instead of the bound, then restored it to a clean compile
+[ ] Apply
+[ ] Defend
+``` Exercise: `Result<T>` wrapping `Movie.fromJson` so a bad map becomes a failure instead of a crash; `firstWhereOrNull<T>`; bounded `labelsOf<T extends MediaItem>`
 
 - [ ] Generic classes and functions
 - [ ] Type bounds (`<T extends Something>`)
@@ -501,7 +511,7 @@ Mastery:
 ---
 
 ## D10. Equality, immutability and value objects
-**Status:** `TODO`
+**Status:** `IN PROGRESS` — one-go lesson issued 2026-12-07 (step answers). Exercise adds a `Rating` value object (`==` + `hashCode` + `copyWith` + `toString`) and a Set-dedupe experiment that shows overriding `==` without `hashCode` passes the analyzer but breaks Sets
 
 - [ ] Identity vs value equality
 - [ ] `==` and `hashCode` — always override together
@@ -958,6 +968,7 @@ Promote the movie/watchlist client to production quality: auth with expiry handl
 | Date | Track | Topic | Score | Weak Areas | Action |
 |---|---|---|---:|---|---|
 | 2026-10-27 | 1 | **D2 close-out** | 14/20 (70%) — not passed | Q1 1/5: described an index error, but there's no index — line X (`add`) works, line Y (reassign a `final`) is a compile error; which line wasn't named. Not run, though the question said to run if unsure. Q2 5/5. Q3 4/5: compile/type error and fix ✓, **the value of 7 / 2 (3.5) skipped** — the expected-value check. Q4 4/5: `R` ✓, but explained via `main()` rather than "globals are set once and hot reload doesn't reset them"; "hot refresh" again | Run Q1, give 3.5, then re-grade | ⚠️ *Not written in this Claude session — arrived via my commit `92bd611`. The D2 close-out graded here scored 17/20 (next row), and D2's `DONE` is based on that attempt. Both rows kept until I say which stands.* |
+| 2026-12-03 | 1 | D9 follow-up | Part 3 ✓, Q2 ✓ | `class Series extends MediaItem` restored; bound removed then put back; analyze shows only 2 unused-variable warnings, `dart run` works. Q2: "a bounded generic lets you access that type's getters and methods" ✓. Exact bound-removal error not pasted. Part 4: "I don't get it" → re-taught at hint level 3 (delivery analogy + skeleton with two blanks; pattern verified against my `Movie`: good map → `OK: Avatar (2009)`, no title → `FAILED: type 'Null'…`, then `still running`) | Part 4 + Q3 |
 | 2026-12-03 | 1 | D9 — generics | partial | **Part 1 15/15** — all three classified with the mechanism ("dynamic… it doesn't know if that object has that getter"; "once T is set it accepts that type only"). **Part 2 ✓** `firstWhereOrNull<T>` → 8 / null. Part 3: `labelsOf<T extends MediaItem>` ✓ → labels for Movies and Series; but the "delete the bound" step removed `extends MediaItem` from **`class Series`** instead of from `<T extends MediaItem>` → 5 analyzer errors, `dart run` fails. **Part 4 not answered.** Q1 ✓ (caught at compile time). Q2 partial (bounds to the class and subclasses ✓; didn't say it unlocks `.label`). **Q3 not answered** | Restore Series, redo the bound step, Part 4, Q3 |
 | 2026-12-02 | 1 | D8 close | done | `toJson` line added; `jsonEncode` → `"ratings":[5,4,5]`; round trip → `Avatar (2009) 4.666666666666667` ✓. Commit `1dc6818` (titled "Refactor" — a behaviour fix) | D8 DONE |
 | 2026-12-02 | 1 | D8 JSON fix, typed in | half | `fromJson` change typed in correctly ✓. `toJson`: the old `'rating'` line removed but the new `'ratings': ratingStats?.ratings` line **not added** → the encoded JSON has no ratings, round trip prints `Avatar (2009) null` instead of 4.67 — pasted without noting the mismatch | Add the toJson line |
@@ -1080,6 +1091,7 @@ Only facts that change implementation. Recheck when the SDK or package changes.
 | 2026-11-18 | Classes (Dart 3.10.1) | Scratch package: `Movie(this.id, …, {this.runtime})`; redirecting `Movie.untitled(id) : this(…)`; `factory Movie.fromMap` with `as` casts; getter/setter over a private field; a setter throwing `ArgumentError`. Two `Movie`s with the same data: `identical` → false, `==` → false (value equality is D10). `print(movie)` → `Instance of 'Movie'`. `_views` readable from a function in the same file, but `undefined_getter` from `bin/` (library privacy). Missing final-field initialization → `final_not_initialized_constructor`; assigning a final field → `assignment_to_final`. **`assert` in an initializer list does nothing under plain `dart run`** — it fires only with `dart run --enable-asserts` (Flutter debug builds enable asserts) | Dart SDK upgrade |
 | 2026-12-02 | Inheritance (Dart 3.10.1) | `abstract class` + `extends` + `@override` + `super.describe()` + super parameters (`required super.id`) work; `List<MediaItem>` holding a `Movie` and a `Series` calls each one's own `label` (polymorphism). `mixin Watchable` + `with` shares state and methods; `is Watchable` → true. `abstract interface class JsonEncodable` + `implements` ✓. Errors: subclass or implementer missing a member → `non_abstract_class_inherits_abstract_member`; a plain class after `with` → `class_used_as_mixin` (Dart 3 needs `mixin` or `mixin class`); `MediaItem()` → `instantiate_abstract_class` | Dart SDK upgrade |
 | 2026-12-03 | Generics (Dart 3.10.1) | `Box<T>` and `firstOr<T>` infer `T` from the arguments; `firstOr<int>([1], 'zero')` → `argument_type_not_assignable`. Unbounded `T`: `item.label` → `unchecked_use_of_nullable_value` (an unbounded `T` may even be null); `<T extends MediaItem>` allows `.label`. Typo on `List<Movie>` → `undefined_getter` at compile time; the same typo on `List<dynamic>` → runtime `NoSuchMethodError`. Generics are kept at runtime: `<Object>[1] is List<int>` → false. Covariance trap: `List<Object> objs = <int>[1,2]; objs.add('x')` → runtime `type 'String' is not a subtype of type 'int'` | Dart SDK upgrade |
+| 2026-12-07 | Equality (Dart 3.10.1) | `Tag('a') == Tag('a')` → false (identity by default); `identical(const Tag('a'), const Tag('a'))` → **true** (const objects are canonicalized), non-const → false. A class overriding `==` but **not** `hashCode`: `==` → true, but `{EqOnly(1), EqOnly(1)}.length` → **2**, and `dart analyze` reports **no issue**. With both overridden (`Object.hash`) the Set holds 1. `[1,2] == [1,2]` → false. `List.unmodifiable(...).add` → runtime `Unsupported operation: Cannot add to an unmodifiable list` | Dart SDK upgrade |
 | 2026-10-23 | Riverpod codegen | `@riverpod` code generation is optional; docs warn it adds build steps. Let the installed version and existing setup decide | Riverpod upgrade |
 | 2026-10-23 | Dart web interop | `dart:html` and legacy JS interop are deprecated; prefer `package:web` and `dart:js_interop` | Dart SDK upgrade or web work |
 | 2026-10-23 | Play Console | Personal accounts created after 2023-11-13 need ≥12 testers opted in for a continuous 14-day closed test before production access | Before any release lab |
