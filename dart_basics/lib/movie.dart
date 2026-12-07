@@ -52,6 +52,14 @@ class Movie extends MediaItem with Watchable implements JsonEncodable {
   @override
   String get describe => 'Movie: $title, released in $releaseYear';
 
+  @override
+  bool operator ==(Object other) {
+    return other is Movie && other.id == id;
+  }
+
+  @override
+  int get hashCode => Object.hash(id, id);
+
   factory Movie.fromJson(Map<String, Object?> json) {
     final ratingsJson = json['ratings'] as List<Object?>?;
     return Movie(

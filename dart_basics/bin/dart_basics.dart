@@ -1,6 +1,8 @@
 // import 'package:dart_basics/dart_basics.dart' as dart_basics;
 
 import 'package:dart_basics/movie.dart';
+import 'package:dart_basics/rating.dart';
+import 'package:dart_basics/tag.dart';
 
 void main(List<String> arguments) {
   // print('Hello');
@@ -197,71 +199,96 @@ void main(List<String> arguments) {
   // final back = Movie.fromJson(jsonDecode(text) as Map<String, Object?>);
   // print('${back.label} ${back.ratingStats?.average}');
 
-  Movie movie = Movie(
-    id: 1,
-    title: 'Dune',
-    releaseYear: '2021',
-    overview: 'A science fiction film.',
-    runtime: 155,
-    posterUrl: 'https://image.tmdb.org/t/p/w500/dune_poster.jpg',
-  );
+  // Movie movie = Movie(
+  //   id: 1,
+  //   title: 'Dune',
+  //   releaseYear: '2021',
+  //   overview: 'A science fiction film.',
+  //   runtime: 155,
+  //   posterUrl: 'https://image.tmdb.org/t/p/w500/dune_poster.jpg',
+  // );
 
-  // a
-  List<Movie> movies = [];
-  // movies.add('Dune');
-  // b
+  // // a
+  // List<Movie> movies = [];
+  // // movies.add('Dune');
+  // // b
 
-  List<dynamic> anything = [movie];
-  // print(anything[0].titel);
-  // c
-  // T firstOr<T>(List<T> items, T fallback) =>
-  //     items.isEmpty ? fallback : items.first;
-  // firstOr<String>(['a'], 5);
+  // List<dynamic> anything = [movie];
+  // // print(anything[0].titel);
+  // // c
+  // // T firstOr<T>(List<T> items, T fallback) =>
+  // //     items.isEmpty ? fallback : items.first;
+  // // firstOr<String>(['a'], 5);
 
-  T? firstWhereOrNull<T>(List<T> items, bool Function(T) test) {
-    for (var item in items) {
-      if (test(item)) return item;
-    }
-    return null;
-  }
+  // T? firstWhereOrNull<T>(List<T> items, bool Function(T) test) {
+  //   for (var item in items) {
+  //     if (test(item)) return item;
+  //   }
+  //   return null;
+  // }
 
-  final numbers = [3, 8, 1];
-  final greaterThan5 = firstWhereOrNull(numbers, (n) => n > 5);
-  final greaterThan10 = firstWhereOrNull(numbers, (n) => n > 10);
+  // final numbers = [3, 8, 1];
+  // final greaterThan5 = firstWhereOrNull(numbers, (n) => n > 5);
+  // final greaterThan10 = firstWhereOrNull(numbers, (n) => n > 10);
 
-  print('First number greater than 5: $greaterThan5'); // Output: 8
-  print('First number greater than 10: $greaterThan10'); // Output: null
+  // print('First number greater than 5: $greaterThan5'); // Output: 8
+  // print('First number greater than 10: $greaterThan10'); // Output: null
 
-  // a bounded generic. Write List<String> labelsOf<T extends MediaItem>(List<T> items). Call it with a List<Movie> and with a List<Series>. Then delete extends MediaItem and paste the exact error.
-  List<String> labelsOf<T extends MediaItem>(List<T> items) {
-    return items.map((item) => item.label).toList();
-  }
+  // // a bounded generic. Write List<String> labelsOf<T extends MediaItem>(List<T> items). Call it with a List<Movie> and with a List<Series>. Then delete extends MediaItem and paste the exact error.
+  // List<String> labelsOf<T extends MediaItem>(List<T> items) {
+  //   return items.map((item) => item.label).toList();
+  // }
 
-  List<Movie> movieList = [
-    Movie(
-      id: 1,
-      title: 'Dune',
-      releaseYear: '2021',
-      overview: 'A science fiction film.',
-      runtime: 155,
-      posterUrl: 'https://image.tmdb.org/t/p/w500/dune_poster.jpg',
-    ),
-    Movie(
-      id: 2,
-      title: 'Avatar',
-      releaseYear: '2009',
-      overview: 'A science fiction film.',
-      runtime: 162,
-      posterUrl: 'https://image.tmdb.org/t/p/w500/avatar_poster.jpg',
-    ),
-  ];
+  // List<Movie> movieList = [
+  //   Movie(
+  //     id: 1,
+  //     title: 'Dune',
+  //     releaseYear: '2021',
+  //     overview: 'A science fiction film.',
+  //     runtime: 155,
+  //     posterUrl: 'https://image.tmdb.org/t/p/w500/dune_poster.jpg',
+  //   ),
+  //   Movie(
+  //     id: 2,
+  //     title: 'Avatar',
+  //     releaseYear: '2009',
+  //     overview: 'A science fiction film.',
+  //     runtime: 162,
+  //     posterUrl: 'https://image.tmdb.org/t/p/w500/avatar_poster.jpg',
+  //   ),
+  // ];
 
-  print('Movie labels: ${labelsOf(movieList)}');
+  // print('Movie labels: ${labelsOf(movieList)}');
 
-  List<Series> seriesList = [
-    Series(id: 1, title: 'Breaking Bad', season: 1),
-    Series(id: 2, title: 'Game of Thrones', season: 1),
-  ];
+  // List<Series> seriesList = [
+  //   Series(id: 1, title: 'Breaking Bad', season: 1),
+  //   Series(id: 2, title: 'Game of Thrones', season: 1),
+  // ];
 
-  print('Series labels: ${labelsOf(seriesList)}');
+  // print('Series labels: ${labelsOf(seriesList)}');
+
+  // print([1, 2] == [1, 2]);
+  // print(
+  //   Movie(id: 1, title: 'Dune', releaseYear: '2021') ==
+  //       Movie(id: 1, title: 'Dune', releaseYear: '2021'),
+  // );
+  // print(identical(const Tag('x'), const Tag('x')));
+
+  //   two equal ratings → == is true
+  // both added to a Set → length 1
+  // Rating r1 = Rating(stars: 5, user: 'Alice');
+  // Rating r2 = Rating(stars: 5, user: 'Alice');
+  // print(r1 == r2);
+
+  // Set<Rating> ratingsSet = {r1, r2};
+  // print(ratingsSet.length);
+  // Rating r3 = r1.copyWith(stars: 3);
+  // print(r1);
+  // print(r3);
+
+  Movie m1 = Movie(id: 1, title: 'Dune', releaseYear: '2021');
+  Movie m2 = Movie(id: 1, title: 'Dune: Part Two', releaseYear: '2023');
+  print(m1 == m2);
+  Set<Movie> moviesSet = {m1, m2};
+  print(moviesSet.length);
 }
