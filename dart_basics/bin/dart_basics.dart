@@ -286,9 +286,35 @@ void main(List<String> arguments) {
   // print(r1);
   // print(r3);
 
-  Movie m1 = Movie(id: 1, title: 'Dune', releaseYear: '2021');
-  Movie m2 = Movie(id: 1, title: 'Dune: Part Two', releaseYear: '2023');
-  print(m1 == m2);
-  Set<Movie> moviesSet = {m1, m2};
-  print(moviesSet.length);
+  // Movie m1 = Movie(id: 1, title: 'Dune', releaseYear: '2021');
+  // Movie m2 = Movie(id: 1, title: 'Dune: Part Two', releaseYear: '2023');
+  // print(m1 == m2);
+  // Set<Movie> moviesSet = {m1, m2};
+  // print(moviesSet.length);
+
+  // try {
+  //   // a
+  //   // int.parse('12x');
+  //   // b
+  //   // <String>[].first;
+  //   // c
+  //   // null as int;
+  //   // d
+  //   throw MovieParseException('title');
+  // } on Exception catch (e) {
+  //   print('EXCEPTION: $e');
+  // } catch (e) {
+  //   print('OTHER: $e');
+  // }
+
+  try {
+    final movie = Movie.fromJson({
+      'id': 1,
+      // 'title': 'Dune',
+      'releaseYear': '2021',
+    });
+    print('Movie: ${movie.label}');
+  } on MovieParseException catch (e) {
+    print('MovieParseException: $e');
+  }
 }

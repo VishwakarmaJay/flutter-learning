@@ -60,13 +60,33 @@ class Movie extends MediaItem with Watchable implements JsonEncodable {
   @override
   int get hashCode => Object.hash(id, id);
 
+  static String requireString(Map<String, Object?> json, String key) {
+    final value = json[key];
+
+    if (value is! String) {
+      throw MovieParseException(key);
+    }
+
+    return value;
+  }
+
+  static int requireInt(Map<String, Object?> json, String key) {
+    final value = json[key];
+
+    if (value is! int) {
+      throw MovieParseException(key);
+    }
+
+    return value;
+  }
+
   factory Movie.fromJson(Map<String, Object?> json) {
     final ratingsJson = json['ratings'] as List<Object?>?;
     return Movie(
-      id: json['id'] as int,
-      title: json['title'] as String,
+      id: requireInt(json, 'id'),
+      title: requireString(json, 'title'),
       overview: json['overview'] as String?,
-      releaseYear: json['releaseYear'] as String,
+      releaseYear: requireString(json, 'releaseYear'),
       runtime: json['runtime'] as int?,
       posterUrl: json['posterUrl'] as String?,
       ratingStats: ratingsJson == null
@@ -98,4 +118,11 @@ class Series extends MediaItem with Watchable {
 
   @override
   String get describe => 'Season $season of $title';
+}
+
+class MovieParseException implements Exception {
+  final String field;
+  MovieParseException(this.field);
+  @override
+  String toString() => 'MovieParseException: missing or invalid "$field"';
 }
