@@ -1,4 +1,5 @@
 import 'package:dart_basics/dart_basics.dart';
+import 'package:dart_basics/result.dart';
 
 mixin Watchable {
   int _viewCount = 0;
@@ -78,6 +79,14 @@ class Movie extends MediaItem with Watchable implements JsonEncodable {
     }
 
     return value;
+  }
+
+  static Result<Movie> parseMovie(Map<String, Object?> json) {
+    try {
+      return Result.success(Movie.fromJson(json));
+    } on MovieParseException catch (e) {
+      return Result.failure('$e');
+    }
   }
 
   factory Movie.fromJson(Map<String, Object?> json) {

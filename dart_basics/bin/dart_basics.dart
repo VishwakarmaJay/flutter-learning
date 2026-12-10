@@ -2,6 +2,7 @@
 
 import 'package:dart_basics/movie.dart';
 import 'package:dart_basics/rating.dart';
+import 'package:dart_basics/result.dart';
 import 'package:dart_basics/tag.dart';
 
 void main(List<String> arguments) {
@@ -307,14 +308,22 @@ void main(List<String> arguments) {
   //   print('OTHER: $e');
   // }
 
-  try {
-    final movie = Movie.fromJson({
-      'id': 1,
-      // 'title': 'Dune',
-      'releaseYear': '2021',
-    });
-    print('Movie: ${movie.label}');
-  } on MovieParseException catch (e) {
-    print('MovieParseException: $e');
-  }
+  // try {
+  //   final movie = Movie.fromJson({
+  //     'id': 1,
+  //     // 'title': 'Dune',
+  //     'releaseYear': '2021',
+  //   });
+  //   print('Movie: ${movie.label}');
+  // } on MovieParseException catch (e) {
+  //   print('MovieParseException: $e');
+  // }
+
+  final movie = Movie.parseMovie({
+    'id': 1,
+    // 'title': 'Dune',
+    'releaseYear': '2021',
+  });
+
+  print('Movie: ${movie.value?.label}');
 }
