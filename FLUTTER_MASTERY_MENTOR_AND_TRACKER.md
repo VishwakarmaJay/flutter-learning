@@ -37,7 +37,7 @@ Never tick all five automatically. A topic reaches `DONE` at **Explain + Impleme
 # Current Position
 
 **Track:** 1 — Dart Foundations
-**Topic:** ✅ D0–D10 DONE · 🔄 **D11** — Parts 1–3 ✓ (`29a2411`); **Part 4 (`Result<Movie> parseMovie`) + Q3 still not attempted — third time** (D9 → D11); Q1 and Q4 need a correction. `Rating.hashCode` still commented out although `2a9f5ef`'s message says it was implemented
+**Topic:** ✅ D0–D10 · ✅ **D11 DONE** (2026-12-10, `74ac5a6`) · next: **D12 — records, patterns, sealed classes** (where `Result<T>` becomes safer). Open housekeeping: `Rating.hashCode` still commented out; 3 unused imports in `bin/`
 **Notes:** per-unit study notes live in `notes/`. D0 → [`notes/D0-toolchain-and-first-run.md`](notes/D0-toolchain-and-first-run.md) (created on request 2026-10-25)
 **Clean slate:** quiz history cleared and all mastery reset on 2026-10-25 at my request. Nothing is assumed learned.
 **Revise (spaced):** expected values — ✅ **retired 2026-10-29** (own list, own test, expected written first) · AOT = compiled *before* running — corrected 2026-10-26; recheck about 3 sessions later · compiler vs runtime — defined 2026-10-26, recheck about 3 sessions later · hot reload vs hot restart — ✅ passed its recheck (D2 close-out Q4); retire after one more · per-platform embedder — **corrected** in close-out Q1 (4/5); recheck about 1 week later · why an error is runtime, by mechanism rather than label
@@ -533,7 +533,17 @@ Mastery:
 ---
 
 ## D11. Errors and exceptions
-**Status:** `IN PROGRESS` — one-go lesson issued 2026-12-08. Exercise: `MovieParseException`, validating `fromJson`'s required fields with helpers that throw it (no bare casts), then the deferred D9 `Result<Movie> parseMovie` catching only that exception
+**Status:** `DONE` (2026-12-10, `74ac5a6`). `Movie.parseMovie` returns `Result<Movie>`, catching only `MovieParseException`; verified in a scratch run: good map → `true Avatar (2009)`, no title → `false MovieParseException: missing or invalid "title"`, `still running`. A `TypeError` (e.g. `'ratings': ['five']`) is **not** caught — it escapes as `_TypeError`, which is the intended behaviour for a bug. This also closes the **D9 Part 4 + Q3** item deferred twice. One-go lesson issued 2026-12-08.
+
+Mastery:
+
+```text
+[x] Explain    3/5 — Exception (expected, catch) vs Error (bug, fix); custom exception gives a clear message; Result carries success or failure; Q1/Q4 needed corrections
+[x] Implement  3/5 — MovieParseException, requireString/requireInt, Result<T>, parseMovie (catching only the custom exception)
+[~] Debug      2/5 — Part 1 classified all four throws correctly; the escaped-TypeError behaviour was shown by Claude, not predicted
+[ ] Apply
+[ ] Defend
+``` Exercise: `MovieParseException`, validating `fromJson`'s required fields with helpers that throw it (no bare casts), then the deferred D9 `Result<Movie> parseMovie` catching only that exception
 
 - [ ] `throw`, `try`, `catch`, `on`, `finally`, `rethrow`
 - [ ] `Exception` vs `Error` — expected failure vs programmer bug
@@ -978,6 +988,7 @@ Promote the movie/watchlist client to production quality: auth with expiry handl
 | Date | Track | Topic | Score | Weak Areas | Action |
 |---|---|---|---:|---|---|
 | 2026-10-27 | 1 | **D2 close-out** | 14/20 (70%) — not passed | Q1 1/5: described an index error, but there's no index — line X (`add`) works, line Y (reassign a `final`) is a compile error; which line wasn't named. Not run, though the question said to run if unsure. Q2 5/5. Q3 4/5: compile/type error and fix ✓, **the value of 7 / 2 (3.5) skipped** — the expected-value check. Q4 4/5: `R` ✓, but explained via `main()` rather than "globals are set once and hot reload doesn't reset them"; "hot refresh" again | Run Q1, give 3.5, then re-grade | ⚠️ *Not written in this Claude session — arrived via my commit `92bd611`. The D2 close-out graded here scored 17/20 (next row), and D2's `DONE` is based on that attempt. Both rows kept until I say which stands.* |
+| 2026-12-10 | 1 | D11 close (+ D9 Part 4) | done | **Part 4 ✓** `static Result<Movie> parseMovie` → `try { return Result.success(Movie.fromJson(json)); } on MovieParseException catch (e) { return Result.failure('$e'); }`; `Result<T>` in `lib/result.dart`; verified (good / missing title / `still running`). **Q3 ✓**: "it handles both cases — success returns the Movie, failure returns the exception we defined" (adds: the caller can't miss the failure case and the program keeps running). `bin/` only runs the failure case and prints `Movie: null`, so the success line isn't shown there; 3 unused imports; `Rating.hashCode` still commented out | D11 DONE |
 | 2026-12-10 | 1 | D11 — errors/exceptions | ~3.3/5 | P1 ✓ all four types named correctly (FormatException, StateError, TypeError, custom) — which `catch` block runs only shown for d. **P2 ✓** `MovieParseException`. **P3 ✓** `static requireString` / `requireInt` throw it; `id`, `title`, `releaseYear` validated, optional fields kept as `as T?` — commit `29a2411`. Output prints the prefix twice (`MovieParseException: MovieParseException: …`). **P4 not attempted** (the deferred D9 item, again). Q1 2/5: "we should catch both" — the lesson's rule is catch Exceptions, fix Errors (then half-corrected). Q2 3/5: described how `on` works, not why (catching everything hides real bugs). **Q3 blank** (third time). Q4 3/5: "goes unnoticed" ✓, but "might crash the app" ✗ — an empty catch *prevents* the crash and leaves wrong state | P4 + Q3, Q1/Q4 corrections |
 | 2026-12-07 | 1 | D10 close | done | Non-const → Set 2 ✓. Movie `hashCode` changed to `Object.hash(id, id)` → Set 1 ✓, analyze shows only the `Rating` `hash_and_equals` info (its `hashCode` still commented out) and 2 unused imports. Explanation: "== and hashCode same" — the right rule, loosely stated | D10 DONE |
 | 2026-12-07 | 1 | D10 follow-up | P3 ✓ / P4 bug | **P3: a real finding** — Set still 1 without `hashCode` because both ratings were `const` → canonicalized into one object → same default hash; explained it correctly ("const makes both refer to the same object"). The non-const case still to show. **P4:** `==` now by `id` ✓, but `hashCode => Object.hash(id, title, releaseYear, overview, runtime)` → two Dunes with different overviews get different hashes → Set 2. Explained as "two different objects with different values" — missed that it's the Part 3 bug in my own code. `Rating.hashCode` still commented out | Debug P4 |
